@@ -1,4 +1,4 @@
-﻿# Function to compute the time
+# Function to compute the time
 #
 Function Get-TimeToProcess {
     param
@@ -151,7 +151,10 @@ Function Get-AZResourcesHash {
     $skipRecords = 0
     Do {
 
-        $percentage = $skipRecords / $numberOfResources
+        $percentage = 0
+        if ($numberOfResources -gt 0) {
+            $percentage = $skipRecords / $numberOfResources
+        }
         Write-Progress $ProgessActivity -Status "$($percentage.ToString('P')) Complete ($skipRecords/$numberOfResources):" -PercentComplete ($percentage*100)
 
         $Resources = Get-AZResources -startId $maxRecords -endId $skipRecords -query $query
